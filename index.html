@@ -196,19 +196,19 @@
     </div>
 
     <script>
-        let timeLeft = 5;
-        const countdownEl = document.getElementById('countdown');
+  let timeLeft = 5;
+  const countdownEl = document.getElementById('countdown');
+  const telegramUrl = "https://t.me/+WbgLP78cquwyZGJl";
 
-        const timer = setInterval(() => {
-            timeLeft--;
-            if (timeLeft >= 0) {
-                countdownEl.textContent = timeLeft + 's';
-            } else {
-                clearInterval(timer);
-                countdownEl.textContent = '0s';
-            }
-        }, 1000);
-    </script>
+  const timer = setInterval(() => {
+    timeLeft--;
+    if (timeLeft > 0) {
+      countdownEl.textContent = timeLeft + 's';
+    } else {
+      clearInterval(timer);
+      countdownEl.textContent = '0s';
+      window.location.href = telegramUrl;
+    }
+  }, 1000);
+</script>
 
-</body>
-</html>
