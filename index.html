@@ -195,19 +195,40 @@
         </div>
     </div>
 
+
+
 <script>
   let timeLeft = 5;
+  let alreadyOpened = false;
   const countdownEl = document.getElementById('countdown');
+  const telegramUrl = "https://t.me/+WbgLP78cqawyZGJl";
+  const ctaBtn = document.querySelector('.cta-btn');
+
+  function openTelegramLink() {
+    if (alreadyOpened) return;
+    alreadyOpened = true;
+    clearInterval(timer);
+    window.location.href = telegramUrl;
+  }
+
+  if (ctaBtn) {
+    ctaBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      openTelegramLink();
+    });
+  }
 
   const timer = setInterval(() => {
     timeLeft--;
     if (timeLeft > 0) {
-      countdownEl.textContent = timeLeft + 's';
+      if (countdownEl) {
+        countdownEl.textContent = timeLeft + 's';
+      }
     } else {
-      clearInterval(timer);
-      countdownEl.textContent = '0s';
+      if (countdownEl) {
+        countdownEl.textContent = '0s';
+      }
+      openTelegramLink();
     }
   }, 1000);
 </script>
-
-
