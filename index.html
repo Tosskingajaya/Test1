@@ -195,10 +195,9 @@
         </div>
     </div>
 
-    <script>
+<script>
   let timeLeft = 5;
   const countdownEl = document.getElementById('countdown');
-  const telegramUrl = "https://t.me/+WbgLP78cquwyZGJl";
 
   const timer = setInterval(() => {
     timeLeft--;
@@ -207,8 +206,8 @@
     } else {
       clearInterval(timer);
       countdownEl.textContent = '0s';
-      window.location.href = telegramUrl;
     }
   }, 1000);
 </script>
+
 
